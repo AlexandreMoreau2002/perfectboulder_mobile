@@ -1,0 +1,135 @@
+tasks:
+  # === Development ===
+  start:
+    desc: "Start Expo development server"
+    cmd: "npm start"
+
+  ios:
+    desc: "Start on iOS simulator"
+    cmd: "npm run ios"
+
+  android:
+    desc: "Start on Android emulator"
+    cmd: "npm run android"
+
+  web:
+    desc: "Start on web browser"
+    cmd: "npm run web"
+
+  # === Dependencies ===
+  install:
+    desc: "Install npm dependencies"
+    cmd: "npm install"
+
+  add:
+    desc: "Add a new package (provide package name)"
+    cmd: "npm install"
+
+  update:
+    desc: "Update dependencies"
+    cmd: "npm update"
+
+  outdated:
+    desc: "Show outdated packages"
+    cmd: "npm outdated"
+
+  # === Code Quality ===
+  lint:
+    desc: "Run ESLint (when configured)"
+    cmd: "npx eslint ."
+
+  lint-fix:
+    desc: "Auto-fix ESLint issues"
+    cmd: "npx eslint . --fix"
+
+  type-check:
+    desc: "TypeScript type checking"
+    cmd: "npx tsc --noEmit"
+
+  format:
+    desc: "Format code (when prettier configured)"
+    cmd: "npx prettier --write ."
+
+  format-check:
+    desc: "Check code formatting"
+    cmd: "npx prettier --check ."
+
+  # === Testing ===
+  test:
+    desc: "Run all tests (when jest configured)"
+    cmd: "npm test"
+
+  test-watch:
+    desc: "Run tests in watch mode"
+    cmd: "npm test -- --watch"
+
+  test-coverage:
+    desc: "Run tests with coverage"
+    cmd: "npm test -- --coverage"
+
+  # === Expo Commands ===
+  expo-doctor:
+    desc: "Check Expo project health"
+    cmd: "npx expo-doctor"
+
+  expo-upgrade:
+    desc: "Upgrade Expo SDK"
+    cmd: "npx expo install --fix"
+
+  expo-prebuild:
+    desc: "Generate native code (for bare workflow)"
+    cmd: "npx expo prebuild"
+
+  expo-start-clear:
+    desc: "Start with cleared cache"
+    cmd: "npx expo start --clear"
+
+  # === Build ===
+  build-ios:
+    desc: "Build iOS app (requires EAS)"
+    cmd: "eas build --platform ios"
+
+  build-android:
+    desc: "Build Android app (requires EAS)"
+    cmd: "eas build --platform android"
+
+  build-all:
+    desc: "Build for all platforms (requires EAS)"
+    cmd: "eas build --platform all"
+
+  # === Device Management ===
+  devices:
+    desc: "List connected devices"
+    cmd: "npx expo start --dev-client"
+
+  # === Utilities ===
+  clean:
+    desc: "Clean node_modules and cache"
+    cmd: "rm -rf node_modules .expo && npm install"
+
+  clean-cache:
+    desc: "Clear Metro bundler cache"
+    cmd: "npx expo start --clear"
+
+  reset:
+    desc: "Nuclear reset: clean everything and reinstall"
+    cmd: "rm -rf node_modules .expo package-lock.json && npm install"
+
+  # === Debugging ===
+  logs:
+    desc: "Show device logs"
+    cmd: "npx react-native log-android"  # or log-ios
+
+  inspect:
+    desc: "Open React DevTools"
+    cmd: "npx react-devtools"
+
+  # === Asset Management ===
+  assets:
+    desc: "Optimize assets (when configured)"
+    cmd: "npx expo-optimize"
+
+  # === Environment ===
+  env-check:
+    desc: "Check environment setup"
+    cmd: "npx expo-env-info"

@@ -1,0 +1,5 @@
+model_reasoning_effort = "low"
+temperature = 0.0
+[env.vars]
+ENV = "dev"
+APP_ENV = "development"
