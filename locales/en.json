@@ -1,0 +1,8 @@
+{
+  "screens": {
+    "home": {
+      "title": "Home",
+      "welcome": "Welcome to Perfect Boulder"
+    }
+  }
+}
