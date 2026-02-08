@@ -1,8 +1,9 @@
 import * as Localization from 'expo-localization';
 import { I18n } from 'i18n-js';
-import fr from '../locales/fr.json';
-import en from '../locales/en.json';
-import { debugLog } from './debug';
+
+import en from '@/locales/en.json';
+import fr from '@/locales/fr.json';
+import { debugLog } from '@/utils/debug';
 
 // Créer instance I18n
 const i18n = new I18n();
