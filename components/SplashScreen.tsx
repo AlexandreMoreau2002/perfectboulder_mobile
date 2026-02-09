@@ -54,14 +54,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
       >
         {/* Logo */}
         <Image
-          source={require('../assets/logo-transparent.png')}
+          source={require('@/assets/logo-transparent.png')}
           style={styles.logo}
           resizeMode="contain"
         />
 
         {/* Mascotte */}
         <Image
-          source={require('../assets/rocky-mascot.png')}
+          source={require('@/assets/rocky-mascot.png')}
           style={styles.mascot}
           resizeMode="contain"
         />

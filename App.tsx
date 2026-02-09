@@ -1,11 +1,21 @@
-import I18n from '@/utils/i18n';
-import { useEffect, useState } from 'react';
-import { SplashScreen } from '@/components/SplashScreen';
-import { DEBUG, debugLog, withDebug } from '@/utils/debug';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { StatusBar, StyleSheet, Text, View } from 'react-native';
+import I18n from '@/utils/i18n'
+import { useEffect, useState } from 'react'
+import { SplashScreen } from '@/components/SplashScreen'
+import { DEBUG, debugLog, withDebug } from '@/utils/debug'
+import { StatusBar, StyleSheet, Text, View } from 'react-native'
 
-export default function App() {
+let SafeAreaView: any = View
+let SafeAreaProvider: any = ({ children }: any) => <>{children}</>
+
+try {
+  const SafeAreaModule = require('react-native-safe-area-context')
+  SafeAreaView = SafeAreaModule.SafeAreaView
+  SafeAreaProvider = SafeAreaModule.SafeAreaProvider
+} catch (e) {
+  SafeAreaView = View
+}
+
+function AppContent() {
   const [showSplash, setShowSplash] = useState(true)
 
   useEffect(() => {
@@ -32,6 +42,14 @@ export default function App() {
       </View>
       <StatusBar barStyle="dark-content" />
     </SafeAreaView>
+  )
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <AppContent />
+    </SafeAreaProvider>
   )
 }
 
